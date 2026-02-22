@@ -3,17 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>梅花易數 · 國風卜卦</title>
+  <title>梅花易數 · 國風卜卦（含詳解＋三句訣＋取數來源）</title>
   <style>
     :root{
-      --bg1:#0b1020;
-      --bg2:#0a1a14;
-      --paper:#f7f1e3;
-      --ink:#171717;
-      --gold:#c9a24a;
-      --gold2:#f2d27a;
-      --jade:#4ec9a6;
-      --red:#b23a2f;
+      --bg1:#0b1020; --bg2:#0a1a14;
+      --paper:#f7f1e3; --ink:#171717;
+      --gold:#c9a24a; --gold2:#f2d27a;
+      --jade:#4ec9a6; --red:#b23a2f;
       --shadow: rgba(0,0,0,.35);
       --muted:#5b5b5b;
     }
@@ -30,24 +26,10 @@
       overflow-x:hidden;
     }
     .wrap{max-width:1120px; margin:0 auto; padding:28px 18px 64px}
-    header{
-      display:flex; align-items:flex-end; justify-content:space-between;
-      gap:16px; margin-bottom:18px;
-    }
-    .title{
-      display:flex; flex-direction:column; gap:6px;
-    }
-    .title h1{
-      margin:0;
-      font-size:28px;
-      letter-spacing:.12em;
-      font-weight:700;
-    }
-    .title .sub{
-      opacity:.85;
-      letter-spacing:.08em;
-      font-size:13px;
-    }
+    header{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:18px}
+    .title{display:flex; flex-direction:column; gap:6px}
+    .title h1{margin:0; font-size:26px; letter-spacing:.12em; font-weight:700}
+    .title .sub{opacity:.85; letter-spacing:.08em; font-size:13px}
     .seal{
       width:62px; height:62px;
       border:2px solid rgba(242,210,122,.85);
@@ -66,14 +48,8 @@
       transform: translateX(2px);
     }
 
-    .grid{
-      display:grid;
-      grid-template-columns: 1.05fr .95fr;
-      gap:18px;
-    }
-    @media (max-width: 980px){
-      .grid{grid-template-columns:1fr}
-    }
+    .grid{display:grid; grid-template-columns: 1.05fr .95fr; gap:18px}
+    @media (max-width: 980px){ .grid{grid-template-columns:1fr} }
     .card{
       background: rgba(255,255,255,.04);
       border:1px solid rgba(242,210,122,.18);
@@ -91,12 +67,7 @@
       pointer-events:none;
     }
     .card .inner{position:relative; padding:18px 18px 16px}
-    .card h2{
-      margin:0 0 10px;
-      font-size:16px;
-      letter-spacing:.12em;
-      color: rgba(242,210,122,.92);
-    }
+    .card h2{margin:0 0 10px; font-size:16px; letter-spacing:.12em; color: rgba(242,210,122,.92)}
     .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
     label{font-size:13px; opacity:.9; letter-spacing:.08em}
     select, input{
@@ -110,6 +81,7 @@
       letter-spacing:.05em;
     }
     input{width:92px}
+    input.wide{width:min(520px, 100%)}
     .hint{font-size:12px; opacity:.78; line-height:1.5}
     .btns{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
     button{
@@ -133,44 +105,19 @@
     }
 
     /* Scene */
-    .scene{
-      height: 340px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding: 14px 14px 18px;
-    }
-    .stage{
-      width:min(560px, 100%);
-      height: 290px;
-      position:relative;
-      display:flex;
-      align-items:flex-end;
-      justify-content:center;
-      filter: drop-shadow(0 16px 38px rgba(0,0,0,.35));
-    }
-    .table{
-      position:absolute;
-      bottom:10px;
-      width: 92%;
-      height: 44px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(201,162,74,.22), rgba(255,255,255,.03));
-      border:1px solid rgba(242,210,122,.20);
-    }
+    .scene{height: 340px; display:flex; align-items:center; justify-content:center; padding: 14px 14px 18px}
+    .stage{width:min(560px, 100%); height: 290px; position:relative; display:flex; align-items:flex-end; justify-content:center; filter: drop-shadow(0 16px 38px rgba(0,0,0,.35))}
+    .table{position:absolute; bottom:10px; width: 92%; height: 44px; border-radius: 999px; background: linear-gradient(180deg, rgba(201,162,74,.22), rgba(255,255,255,.03)); border:1px solid rgba(242,210,122,.20)}
     .shell{
       width: 230px; height: 170px;
-      position:absolute;
-      bottom: 34px;
+      position:absolute; bottom: 34px;
       border-radius: 55% 55% 50% 50% / 62% 62% 38% 38%;
       background:
         radial-gradient(110px 70px at 35% 35%, rgba(255,255,255,.12), transparent 55%),
         radial-gradient(150px 90px at 60% 55%, rgba(78,201,166,.10), transparent 60%),
         linear-gradient(180deg, rgba(242,210,122,.18), rgba(0,0,0,.22));
       border:1px solid rgba(242,210,122,.22);
-      display:flex;
-      align-items:center;
-      justify-content:center;
+      display:flex; align-items:center; justify-content:center;
       overflow:hidden;
     }
     .shell::before{
@@ -180,18 +127,8 @@
       border:1px dashed rgba(242,210,122,.25);
       opacity:.55;
     }
-    .shell .sig{
-      position:absolute;
-      font-size:12px;
-      letter-spacing:.2em;
-      color: rgba(242,210,122,.85);
-      opacity:.8;
-      bottom:10px;
-    }
-    .shake{
-      animation: shake 0.78s ease-in-out infinite;
-      transform-origin: 50% 90%;
-    }
+    .shell .sig{position:absolute; font-size:12px; letter-spacing:.2em; color: rgba(242,210,122,.85); opacity:.8; bottom:10px}
+    .shake{animation: shake 0.78s ease-in-out infinite; transform-origin: 50% 90%}
     @keyframes shake{
       0%{transform: rotate(0deg) translateX(0)}
       15%{transform: rotate(-2deg) translateX(-2px)}
@@ -201,20 +138,15 @@
       75%{transform: rotate(-1.5deg) translateX(-2px)}
       100%{transform: rotate(0deg) translateX(0)}
     }
-
     .coin{
       width:58px; height:58px;
-      position:absolute;
-      left:50%;
-      top: 20px;
-      margin-left:-29px;
+      position:absolute; left:50%; top: 20px; margin-left:-29px;
       border-radius:50%;
       background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.18), transparent 40%),
                   linear-gradient(180deg, var(--gold2), var(--gold));
       border:1px solid rgba(0,0,0,.25);
       box-shadow: 0 14px 28px rgba(0,0,0,.35);
-      display:grid;
-      place-items:center;
+      display:grid; place-items:center;
       opacity:0;
       transform: translateY(-30px) rotate(0deg) scale(.9);
     }
@@ -226,31 +158,14 @@
       background: rgba(11,16,32,.25);
       box-shadow: inset 0 0 0 2px rgba(242,210,122,.12);
     }
-    .coin .mark{
-      position:absolute;
-      font-size:12px;
-      font-weight:700;
-      color: rgba(0,0,0,.62);
-      letter-spacing:.12em;
-      transform: translateY(18px);
-    }
-    .drop{
-      animation: drop 0.9s cubic-bezier(.18,.8,.22,1) forwards;
-      opacity:1;
-    }
+    .coin .mark{position:absolute; font-size:12px; font-weight:700; color: rgba(0,0,0,.62); letter-spacing:.12em; transform: translateY(18px)}
+    .drop{animation: drop 0.9s cubic-bezier(.18,.8,.22,1) forwards; opacity:1}
     @keyframes drop{
       0%{transform: translateY(-46px) rotate(0deg) scale(.85)}
       75%{transform: translateY(165px) rotate(120deg) scale(1)}
       100%{transform: translateY(140px) rotate(145deg) scale(1)}
     }
-
-    .status{
-      margin-top:10px;
-      font-size:13px;
-      letter-spacing:.08em;
-      opacity:.88;
-      min-height: 20px;
-    }
+    .status{margin-top:10px; font-size:13px; letter-spacing:.08em; opacity:.88; min-height: 20px}
 
     /* Result */
     .paper{
@@ -261,116 +176,82 @@
       box-shadow: 0 14px 40px rgba(0,0,0,.22);
       padding: 14px 14px 12px;
     }
-    .paper h3{
-      margin:0 0 8px;
-      font-size:16px;
-      letter-spacing:.12em;
-      color:#2b2b2b;
-    }
-    .meta{
-      display:flex; flex-wrap:wrap; gap:8px 10px;
-      font-size:12px; color: var(--muted);
-      margin-bottom:10px;
-    }
-    .tag{
-      padding:4px 10px;
-      border-radius:999px;
-      border:1px solid rgba(0,0,0,.12);
-      background: rgba(255,255,255,.55);
-    }
-    .cols{
-      display:grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap:12px;
-    }
-    @media (max-width: 980px){
-      .cols{grid-template-columns:1fr}
-    }
-    .guaBox{
-      border:1px solid rgba(0,0,0,.10);
-      border-radius:14px;
-      background: rgba(255,255,255,.5);
-      padding:10px;
-    }
-    .guaTitle{
-      display:flex; justify-content:space-between; align-items:center;
-      gap:10px; margin-bottom:8px;
-    }
+    .paper h3{margin:0 0 8px; font-size:16px; letter-spacing:.12em; color:#2b2b2b}
+    .meta{display:flex; flex-wrap:wrap; gap:8px 10px; font-size:12px; color: var(--muted); margin-bottom:10px}
+    .tag{padding:4px 10px; border-radius:999px; border:1px solid rgba(0,0,0,.12); background: rgba(255,255,255,.55)}
+    .cols{display:grid; grid-template-columns: 1fr 1.2fr; gap:12px}
+    @media (max-width: 980px){ .cols{grid-template-columns:1fr} }
+    .guaBox{border:1px solid rgba(0,0,0,.10); border-radius:14px; background: rgba(255,255,255,.5); padding:10px}
+    .guaTitle{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px}
     .guaTitle b{font-size:14px; letter-spacing:.08em}
     .guaTitle small{color: var(--muted)}
     .lines{display:flex; flex-direction:column; gap:8px; padding:6px 6px 2px}
-    .line{
-      height:10px;
-      border-radius:6px;
-      position:relative;
-      overflow:hidden;
-      background: rgba(0,0,0,.08);
-    }
-    .yang::before{
-      content:"";
-      position:absolute; inset:0;
-      background: linear-gradient(90deg, rgba(23,23,23,.92), rgba(23,23,23,.78));
-    }
-    .yin::before{
-      content:"";
-      position:absolute; top:0; bottom:0;
-      left:0; width:44%;
-      background: linear-gradient(90deg, rgba(23,23,23,.92), rgba(23,23,23,.78));
-    }
-    .yin::after{
-      content:"";
-      position:absolute; top:0; bottom:0;
-      right:0; width:44%;
-      background: linear-gradient(90deg, rgba(23,23,23,.92), rgba(23,23,23,.78));
-    }
-    .moving{
-      outline: 2px solid rgba(178,58,47,.55);
-      box-shadow: 0 0 0 3px rgba(178,58,47,.18);
-    }
-    .explain{
-      font-size:13px;
-      line-height:1.75;
-      color:#222;
-    }
-    .explain .sec{
+    .line{height:10px; border-radius:6px; position:relative; overflow:hidden; background: rgba(0,0,0,.08)}
+    .yang::before{content:""; position:absolute; inset:0; background: linear-gradient(90deg, rgba(23,23,23,.92), rgba(23,23,23,.78))}
+    .yin::before{content:""; position:absolute; top:0; bottom:0; left:0; width:44%; background: linear-gradient(90deg, rgba(23,23,23,.92), rgba(23,23,23,.78))}
+    .yin::after{content:""; position:absolute; top:0; bottom:0; right:0; width:44%; background: linear-gradient(90deg, rgba(23,23,23,.92), rgba(23,23,23,.78))}
+    .moving{outline: 2px solid rgba(178,58,47,.55); box-shadow: 0 0 0 3px rgba(178,58,47,.18)}
+    .explain{font-size:13px; line-height:1.75; color:#222}
+    .explain .sec{margin-top:10px; padding-top:10px; border-top:1px dashed rgba(0,0,0,.18)}
+    .k{display:inline-block; padding:1px 8px; border-radius:999px; background: rgba(78,201,166,.14); border:1px solid rgba(78,201,166,.35); font-size:12px; margin-right:6px}
+
+    .detailWrap{margin-top:10px}
+    .detailBtnRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+    .detailBtnRow button{padding:9px 12px; font-size:13px}
+    .details{
+      display:none;
       margin-top:10px;
-      padding-top:10px;
-      border-top:1px dashed rgba(0,0,0,.18);
+      border-radius:14px;
+      border:1px solid rgba(0,0,0,.10);
+      background: rgba(255,255,255,.55);
+      padding:10px 10px 6px;
     }
-    .k{
+    .details.show{display:block}
+    .details h4{margin:0 0 6px; font-size:14px; letter-spacing:.08em; color:#2b2b2b}
+    .details ul{margin:6px 0 10px 18px; padding:0; line-height:1.75}
+    .twoCol{display:grid; grid-template-columns: 1fr 1fr; gap:10px}
+    @media (max-width: 980px){ .twoCol{grid-template-columns:1fr} }
+
+    .triad{
+      margin-top:10px;
+      border-radius:14px;
+      border:1px solid rgba(0,0,0,.10);
+      background: rgba(255,255,255,.55);
+      padding:10px;
+    }
+    .triad h4{margin:0 0 6px; font-size:14px; letter-spacing:.08em}
+    .triad .row3{display:grid; grid-template-columns: 1fr; gap:6px; line-height:1.7}
+    .triad .pill{
       display:inline-block;
-      padding:1px 8px;
+      padding:2px 10px;
       border-radius:999px;
-      background: rgba(78,201,166,.14);
-      border:1px solid rgba(78,201,166,.35);
       font-size:12px;
-      margin-right:6px;
+      margin-right:8px;
+      border:1px solid rgba(0,0,0,.12);
+      background: rgba(255,255,255,.7);
+      color:#333;
     }
-    footer{
-      margin-top:16px;
-      opacity:.75;
-      font-size:12px;
-      letter-spacing:.06em;
-      line-height:1.6;
-    }
+
+    footer{margin-top:14px; opacity:.75; font-size:12px; letter-spacing:.06em; line-height:1.6}
     .smallNote{opacity:.75}
   </style>
 </head>
+
 <body>
   <div class="wrap">
     <header>
       <div class="title">
-        <h1>梅花易數 · 國風卜卦</h1>
+        <h1>梅花易數 · 國風卜卦（含詳解＋三句訣＋取數來源）</h1>
         <div class="sub">先定所問，後起卦象；以本卦、互卦、變卦與體用推斷，取其「勢」與「時」。</div>
       </div>
       <div class="seal" aria-hidden="true"></div>
     </header>
 
     <div class="grid">
-      <!-- Left: controls + animation -->
       <section class="card">
         <div class="inner">
           <h2>起卦</h2>
+
           <div class="row">
             <label for="topic">所問：</label>
             <select id="topic">
@@ -392,7 +273,21 @@
             <input id="nA" type="number" inputmode="numeric" placeholder="A" />
             <input id="nB" type="number" inputmode="numeric" placeholder="B" />
             <input id="nC" type="number" inputmode="numeric" placeholder="C" />
-            <span class="hint">上卦=A mod 8，下卦=B mod 8，動爻=C mod 6</span>
+            <span class="hint">上卦=A mod 8，下卦=B mod 8，動爻=C mod 6（餘0按8/6計）</span>
+          </div>
+
+          <!-- ✅ 新增：取數來源 -->
+          <div class="row" id="sourceRow" style="margin-top:10px; display:none;">
+            <label for="sourceType">取數來源：</label>
+            <select id="sourceType">
+              <option value="time">時間（年/月/日/時 或 分秒）</option>
+              <option value="plate">車牌/班次/號碼牌</option>
+              <option value="address">門牌/座位/房號</option>
+              <option value="page">頁碼/章節/編號</option>
+              <option value="other">其他（自訂）</option>
+            </select>
+            <input id="sourceNote" class="wide" placeholder="來源備註（例：看到 17/49/83；或 02:31 的時間數字）" />
+            <span class="hint">此欄只做「卦由何來」的記錄，讓批卦更貼近梅花取象。</span>
           </div>
 
           <div class="btns">
@@ -401,12 +296,9 @@
           </div>
 
           <div class="scene">
-            <div class="stage" aria-label="龜殼搖卦舞台">
+            <div class="stage">
               <div class="table"></div>
-              <div class="shell" id="shell">
-                <div class="sig">龜殼</div>
-              </div>
-
+              <div class="shell" id="shell"><div class="sig">龜殼</div></div>
               <div class="coin" id="coin1"><div class="mark">古</div></div>
               <div class="coin" id="coin2"><div class="mark">錢</div></div>
               <div class="coin" id="coin3"><div class="mark">卜</div></div>
@@ -417,10 +309,10 @@
         </div>
       </section>
 
-      <!-- Right: result -->
       <section class="card">
         <div class="inner">
           <h2>卦象與解讀</h2>
+
           <div id="result" class="paper" style="display:none;">
             <h3 id="rTitle">—</h3>
             <div class="meta" id="rMeta"></div>
@@ -432,6 +324,7 @@
                   <small id="mainName">—</small>
                 </div>
                 <div class="lines" id="mainLines"></div>
+
                 <div class="guaTitle" style="margin-top:10px">
                   <b>變卦</b>
                   <small id="chgName">—</small>
@@ -439,7 +332,28 @@
                 <div class="lines" id="chgLines"></div>
               </div>
 
-              <div class="explain" id="explain"></div>
+              <div class="explain">
+                <div id="explain"></div>
+
+                <!-- ✅ 新增：三句訣（宜/忌/關鍵） -->
+                <div class="triad" id="triadBox">
+                  <h4>三句訣（宜／忌／關鍵）</h4>
+                  <div class="row3" id="triadBody"></div>
+                </div>
+
+                <div class="detailWrap">
+                  <div class="detailBtnRow">
+                    <button class="ghost" id="btnDetail">展開詳解</button>
+                    <button class="ghost" id="btnCopy">複製解讀文字</button>
+                  </div>
+
+                  <div class="details" id="details">
+                    <h4>詳解（象・體用・生剋・節奏）</h4>
+                    <div id="detailBody"></div>
+                  </div>
+                </div>
+
+              </div>
             </div>
 
             <footer class="smallNote">
@@ -454,8 +368,7 @@
               卦象會在右側顯示：<span class="k">上卦</span><span class="k">下卦</span><span class="k">動爻</span>，
               並提供<span class="k">體用</span><span class="k">互卦</span><span class="k">變卦</span>的專業解讀。
               <div class="sec">
-                小提醒：梅花易數強調「象」與「時」，若你希望更貼合實際，可改用「手動輸入三數」：<br/>
-                例如你看到的數字、時間、車牌、門牌、或你自己採用的三個數。
+                小提醒：梅花易數強調「象由何來」。手動輸入三數時，建議填「取數來源」做紀錄，批卦會更有脈絡。
               </div>
             </div>
           </div>
@@ -466,167 +379,112 @@
   </div>
 
   <script>
-    /***********************
-     * 梅花易數：三數起卦
-     * 上卦 = A mod 8（餘0當8）
-     * 下卦 = B mod 8（餘0當8）
-     * 動爻 = C mod 6（餘0當6）
-     *
-     * 卦序（後天八卦常用數）：
-     * 1乾 2兌 3離 4震 5巽 6坎 7艮 8坤
-     ************************/
-
     const $ = (id) => document.getElementById(id);
 
+    // 1乾 2兌 3離 4震 5巽 6坎 7艮 8坤
     const trigram = {
-      1: { name:"乾", pinyin:"Qián", element:"金", nature:"天", key:"健、剛、創始", lines:[1,1,1] },
-      2: { name:"兌", pinyin:"Duì", element:"金", nature:"澤", key:"悅、口、交流", lines:[1,1,0] },
-      3: { name:"離", pinyin:"Lí", element:"火", nature:"火", key:"明、附著、名聲", lines:[1,0,1] },
-      4: { name:"震", pinyin:"Zhèn", element:"木", nature:"雷", key:"動、起勢、驚醒", lines:[1,0,0] },
-      5: { name:"巽", pinyin:"Xùn", element:"木", nature:"風", key:"入、漸進、渗透", lines:[0,1,1] },
-      6: { name:"坎", pinyin:"Kǎn", element:"水", nature:"水", key:"險、陷、流動", lines:[0,1,0] },
-      7: { name:"艮", pinyin:"Gèn", element:"土", nature:"山", key:"止、界線、沉著", lines:[0,0,1] },
-      8: { name:"坤", pinyin:"Kūn", element:"土", nature:"地", key:"順、承載、配合", lines:[0,0,0] },
+      1: { name:"乾", element:"金", nature:"天", key:"健、剛、創始", lines:[1,1,1] },
+      2: { name:"兌", element:"金", nature:"澤", key:"悅、口、交流", lines:[1,1,0] },
+      3: { name:"離", element:"火", nature:"火", key:"明、附著、名聲", lines:[1,0,1] },
+      4: { name:"震", element:"木", nature:"雷", key:"動、起勢、驚醒", lines:[1,0,0] },
+      5: { name:"巽", element:"木", nature:"風", key:"入、漸進、滲透", lines:[0,1,1] },
+      6: { name:"坎", element:"水", nature:"水", key:"險、陷、流動", lines:[0,1,0] },
+      7: { name:"艮", element:"土", nature:"山", key:"止、界線、沉著", lines:[0,0,1] },
+      8: { name:"坤", element:"土", nature:"地", key:"順、承載、配合", lines:[0,0,0] },
     };
 
-    // 64卦：以上卦(1..8) + 下卦(1..8)映射到卦名（常用王弼系卦名）
-    // 依序以「上卦」為外卦，「下卦」為內卦。
-    // 注意：這裡只放卦名與關鍵詞（避免塞滿大量經文），解讀會以象/互/變/體用推。
+    // 部分卦名（不足者會回退顯示象名，不影響詳解邏輯）
     const hexMap = {
-      "1-1": {name:"乾為天", num:1, kw:"創始、主動、剛健"},
-      "8-8": {name:"坤為地", num:2, kw:"承載、配合、厚德"},
-      "6-4": {name:"水雷屯", num:3, kw:"草創、阻力、起步難"},
-      "7-6": {name:"山水蒙", num:4, kw:"啟蒙、學習、先求明"},
-      "6-1": {name:"水天需", num:5, kw:"等待、蓄勢、需時"},
-      "1-6": {name:"天水訟", num:6, kw:"爭議、訴求、慎言"},
-      "8-6": {name:"地水師", num:7, kw:"整隊、用兵、制度"},
-      "6-8": {name:"水地比", num:8, kw:"結盟、親比、互助"},
-      "5-1": {name:"風天小畜", num:9, kw:"小聚、蓄養、未全放"},
-      "1-2": {name:"天澤履", num:10, kw:"循禮而行、如履薄冰"},
-      "8-1": {name:"地天泰", num:11, kw:"通泰、上下相應"},
-      "1-8": {name:"天地否", num:12, kw:"閉塞、上下不交"},
-      "1-3": {name:"天火同人", num:13, kw:"同道、結伴、求同"},
-      "3-1": {name:"火天大有", num:14, kw:"資源、收穫、光明"},
-      "8-7": {name:"地山謙", num:15, kw:"謙退、藏鋒、得助"},
-      "4-8": {name:"雷地豫", num:16, kw:"振奮、預備、勢起"},
-      "2-4": {name:"澤雷隨", num:17, kw:"隨勢、跟從、調整"},
-      "7-5": {name:"山風蠱", num:18, kw:"整頓、除弊、修復"},
-      "8-2": {name:"地澤臨", num:19, kw:"來臨、親近、可進"},
-      "5-8": {name:"風地觀", num:20, kw:"觀察、審勢、見大"},
-      "3-4": {name:"火雷噬嗑", num:21, kw:"決斷、去障、立法"},
-      "7-3": {name:"山火賁", num:22, kw:"修飾、呈現、外顯"},
-      "7-8": {name:"山地剝", num:23, kw:"剝落、退守、止損"},
-      "8-4": {name:"地雷復", num:24, kw:"復歸、回轉、再起"},
-      "1-4": {name:"天雷無妄", num:25, kw:"真誠、勿妄、守正"},
-      "7-1": {name:"山天大畜", num:26, kw:"蓄力、養德、待時"},
-      "7-4": {name:"山雷頤", num:27, kw:"養正、飲食、口德"},
-      "2-5": {name:"澤風大過", num:28, kw:"過載、樑大、需平衡"},
-      "6-6": {name:"坎為水", num:29, kw:"重險、反覆、守中"},
-      "3-3": {name:"離為火", num:30, kw:"明朗、附麗、辨別"},
-      "2-7": {name:"澤山咸", num:31, kw:"感應、互動、相悅"},
-      "4-5": {name:"雷風恆", num:32, kw:"恒久、持續、守常"},
-      "1-7": {name:"天山遯", num:33, kw:"退避、保全、避鋒"},
-      "4-1": {name:"雷天大壯", num:34, kw:"強勢、擴張、慎猛"},
-      "3-8": {name:"火地晉", num:35, kw:"進展、升遷、見光"},
-      "8-3": {name:"地火明夷", num:36, kw:"受抑、藏明、避害"},
-      "5-3": {name:"風火家人", num:37, kw:"家道、分工、內治"},
-      "3-2": {name:"火澤睽", num:38, kw:"分歧、各執、求同"},
-      "6-7": {name:"水山蹇", num:39, kw:"艱阻、跛行、改道"},
-      "4-6": {name:"雷水解", num:40, kw:"解除、化結、轉機"},
-      "7-2": {name:"山澤損", num:41, kw:"減損、節用、換取"},
-      "2-4": {name:"澤雷隨", num:17, kw:"隨勢、跟從、調整"}, // 重複保險
-      "5-4": {name:"風雷益", num:42, kw:"增益、加碼、得助"},
-      "2-1": {name:"澤天夬", num:43, kw:"決斷、宣告、快刀"},
-      "1-5": {name:"天風姤", num:44, kw:"邂逅、突來、慎始"},
-      "2-8": {name:"澤地萃", num:45, kw:"聚集、會合、資源"},
-      "8-5": {name:"地風升", num:46, kw:"上升、累積、步進"},
-      "2-6": {name:"澤水困", num:47, kw:"困頓、受限、守志"},
-      "6-5": {name:"水風井", num:48, kw:"根本、制度、長久供給"},
-      "2-3": {name:"澤火革", num:49, kw:"變革、更新、去舊"},
-      "3-5": {name:"火風鼎", num:50, kw:"定鼎、成器、轉型"},
-      "4-4": {name:"震為雷", num:51, kw:"驚動、啟動、雷厲"},
-      "7-7": {name:"艮為山", num:52, kw:"止定、界線、沉住"},
-      "5-7": {name:"風山漸", num:53, kw:"漸進、次第、穩步"},
-      "2-4": {name:"澤雷隨", num:17, kw:"隨勢、跟從、調整"},
-      "4-2": {name:"雷澤歸妹", num:54, kw:"次序、婚合、慎位"},
-      "3-7": {name:"火山旅", num:55, kw:"旅外、變動、寄居"},
-      "6-3": {name:"水火既濟", num:63, kw:"已成、收尾、慎終"},
-      "3-6": {name:"火水未濟", num:64, kw:"未成、過渡、待定"},
-      "4-8": {name:"雷地豫", num:16, kw:"振奮、預備、勢起"},
-      "8-2": {name:"地澤臨", num:19, kw:"來臨、親近、可進"},
-      "2-8": {name:"澤地萃", num:45, kw:"聚集、會合、資源"},
-      "8-1": {name:"地天泰", num:11, kw:"通泰、上下相應"},
-      "1-2": {name:"天澤履", num:10, kw:"循禮而行、如履薄冰"},
-      "5-5": {name:"巽為風", num:57, kw:"入、滲透、柔順"},
-      "2-2": {name:"兌為澤", num:58, kw:"悅、和、口舌"},
-      "6-2": {name:"水澤節", num:60, kw:"節制、規範、取中"},
-      "2-6": {name:"澤水困", num:47, kw:"困頓、受限、守志"},
-      "1-4": {name:"天雷無妄", num:25, kw:"真誠、勿妄、守正"},
-      "4-1": {name:"雷天大壯", num:34, kw:"強勢、擴張、慎猛"},
-      "8-7": {name:"地山謙", num:15, kw:"謙退、藏鋒、得助"},
-      "7-8": {name:"山地剝", num:23, kw:"剝落、退守、止損"},
-      "6-8": {name:"水地比", num:8, kw:"結盟、親比、互助"},
-      "8-6": {name:"地水師", num:7, kw:"整隊、用兵、制度"},
-      "5-1": {name:"風天小畜", num:9, kw:"小聚、蓄養、未全放"},
-      "1-5": {name:"天風姤", num:44, kw:"邂逅、突來、慎始"},
-      // 補齊：其餘組合用演算法回退（若沒列到就用「上卦名/下卦名」生成暫名）
+      "1-1": {name:"乾為天", kw:"創始、主動、剛健"},
+      "8-8": {name:"坤為地", kw:"承載、配合、厚德"},
+      "6-4": {name:"水雷屯", kw:"草創、阻力、起步難"},
+      "7-6": {name:"山水蒙", kw:"啟蒙、學習、先求明"},
+      "6-1": {name:"水天需", kw:"等待、蓄勢、需時"},
+      "1-6": {name:"天水訟", kw:"爭議、訴求、慎言"},
+      "8-6": {name:"地水師", kw:"整隊、制度、用兵"},
+      "6-8": {name:"水地比", kw:"結盟、親比、互助"},
+      "5-1": {name:"風天小畜", kw:"小聚、蓄養、未全放"},
+      "1-2": {name:"天澤履", kw:"循禮而行、如履薄冰"},
+      "8-1": {name:"地天泰", kw:"通泰、上下相應"},
+      "1-8": {name:"天地否", kw:"閉塞、上下不交"},
+      "3-3": {name:"離為火", kw:"明朗、辨別、名聲"},
+      "6-6": {name:"坎為水", kw:"重險、反覆、守中"},
+      "5-3": {name:"風火家人", kw:"家道、分工、內治"},
+      "4-6": {name:"雷水解", kw:"解除、化結、轉機"},
+      "6-3": {name:"水火既濟", kw:"已成、慎終"},
+      "3-6": {name:"火水未濟", kw:"未成、過渡"},
+      "2-3": {name:"澤火革", kw:"變革、更新"},
+      "3-5": {name:"火風鼎", kw:"成器、轉型"},
+      "7-7": {name:"艮為山", kw:"止定、界線"},
+      "5-5": {name:"巽為風", kw:"入、滲透、柔順"},
+      "2-2": {name:"兌為澤", kw:"悅、口舌"},
+      "6-2": {name:"水澤節", kw:"節制、規範"},
+      "2-6": {name:"澤水困", kw:"困頓、受限"},
+      "4-4": {name:"震為雷", kw:"啟動、雷厲"},
+      "8-7": {name:"地山謙", kw:"謙退、藏鋒、得助"},
+      "7-8": {name:"山地剝", kw:"剝落、退守、止損"},
+      "8-4": {name:"地雷復", kw:"復歸、回轉、再起"},
+      "1-7": {name:"天山遯", kw:"退避、保全、避鋒"},
+      "4-1": {name:"雷天大壯", kw:"強勢、擴張、慎猛"},
+      "3-8": {name:"火地晉", kw:"進展、升遷、見光"},
+      "8-3": {name:"地火明夷", kw:"受抑、藏明、避害"},
+      "5-4": {name:"風雷益", kw:"增益、加碼、得助"},
+      "7-2": {name:"山澤損", kw:"減損、節用、換取"},
+      "6-7": {name:"水山蹇", kw:"艱阻、改道"},
+      "2-7": {name:"澤山咸", kw:"感應、互動、相悅"},
+      "4-5": {name:"雷風恆", kw:"恒久、持續、守常"},
+      "1-5": {name:"天風姤", kw:"突來、慎始"},
+      "2-1": {name:"澤天夬", kw:"決斷、宣告、快刀"},
+      "2-8": {name:"澤地萃", kw:"聚集、會合"},
+      "8-5": {name:"地風升", kw:"上升、累積"},
+      "6-5": {name:"水風井", kw:"根本、制度、長供"},
+      "4-8": {name:"雷地豫", kw:"振奮、預備、勢起"},
+      "8-2": {name:"地澤臨", kw:"來臨、親近、可進"},
+      "5-8": {name:"風地觀", kw:"觀察、審勢、見大"},
     };
-
-    // 把三爻（下->上）合成六爻（下卦在下，上卦在上），回傳六爻陣列（0陰1陽），索引0為初爻（最下）
-    function buildHex(upperIdx, lowerIdx){
-      const low = trigram[lowerIdx].lines;   // [下,中,上]：這裡我們用 3 位表示（由下到上）
-      const up  = trigram[upperIdx].lines;
-      // lines arrays are [bottom, middle, top] already
-      return [low[0],low[1],low[2], up[0],up[1],up[2]];
-    }
-
-    // 動爻：1..6（初爻=1 最下，六爻=6 最上）
-    function applyMoving(lines, moving){
-      const out = lines.slice();
-      const i = moving - 1;
-      out[i] = out[i] ? 0 : 1; // 陰陽翻轉
-      return out;
-    }
 
     function modBase(n, base){
       const r = ((n % base) + base) % base;
       return r === 0 ? base : r;
     }
 
-    function getHexName(upperIdx, lowerIdx){
-      const key = `${upperIdx}-${lowerIdx}`;
-      if(hexMap[key]) return hexMap[key];
-      // 回退：至少顯示象
-      return {name:`${trigram[upperIdx].name}${trigram[lowerIdx].name}卦`, num:null, kw:"以卦象推勢（未收錄卦名索引）"};
+    function buildHex(upperIdx, lowerIdx){
+      const low = trigram[lowerIdx].lines;
+      const up  = trigram[upperIdx].lines;
+      return [low[0],low[1],low[2], up[0],up[1],up[2]];
     }
 
-    // 互卦：取2-4爻為下互，3-5爻為上互（以六爻由下至上編號）
-    function mutualHex(lines){
-      const lowerMut = [lines[1], lines[2], lines[3]];
-      const upperMut = [lines[2], lines[3], lines[4]];
-
-      const lowerIdx = trigramIndexFromLines(lowerMut);
-      const upperIdx = trigramIndexFromLines(upperMut);
-      return {upperIdx, lowerIdx, lines: [lowerMut[0],lowerMut[1],lowerMut[2], upperMut[0],upperMut[1],upperMut[2]]};
+    function applyMoving(lines, moving){
+      const out = lines.slice();
+      const i = moving - 1;
+      out[i] = out[i] ? 0 : 1;
+      return out;
     }
 
     function trigramIndexFromLines(three){
-      // three = [bottom, middle, top]
       for(const k of Object.keys(trigram)){
         const t = trigram[k].lines;
         if(t[0]===three[0] && t[1]===three[1] && t[2]===three[2]) return parseInt(k,10);
       }
-      return 8; // fallback坤
+      return 8;
     }
 
-    function linesToText(lines){
-      // 顯示用：從上到下
-      return lines.slice().reverse().map(v => v ? "— — —（陽）" : "— —（陰）");
+    function getHexName(upperIdx, lowerIdx){
+      const key = `${upperIdx}-${lowerIdx}`;
+      if(hexMap[key]) return hexMap[key];
+      return {name:`${trigram[upperIdx].name}${trigram[lowerIdx].name}卦`, kw:"以卦象推勢"};
+    }
+
+    function mutualHex(lines){
+      const lowerMut = [lines[1], lines[2], lines[3]];
+      const upperMut = [lines[2], lines[3], lines[4]];
+      const lowerIdx = trigramIndexFromLines(lowerMut);
+      const upperIdx = trigramIndexFromLines(upperMut);
+      return {upperIdx, lowerIdx, lowerMut, upperMut};
     }
 
     function renderLines(container, lines, moving){
       container.innerHTML = "";
-      // 顯示從上到下，但我們渲染也從上到下
       for(let i=5; i>=0; i--){
         const v = lines[i];
         const div = document.createElement("div");
@@ -640,123 +498,11 @@
       return v==="career" ? "事業" : v==="love" ? "愛情" : v==="health" ? "健康" : "家人";
     }
 
-    function topicFocusText(topic){
-      switch(topic){
-        case "career":
-          return [
-            "以「進退、資源、制度、合作」為主軸：看你現在在什麼節點、下一步該衝還是該守。",
-            "事業問卦最忌同時問太多：請把焦點放在『這一季/這個專案/這份工作去留』。"
-          ];
-        case "love":
-          return [
-            "以「互動方式、界線、承諾程度」為主軸：看彼此心態是否同頻、關係如何推進。",
-            "感情問卦重『應不應』與『怎麼做』，不是算命式定生死。"
-          ];
-        case "health":
-          return [
-            "以「作息、壓力、風險點、需不需要檢查」為主軸：看『何處失衡』與『怎麼調回中線』。",
-            "健康卦象只做趨勢與提醒；有症狀請以醫療檢查為準。"
-          ];
-        case "family":
-          return [
-            "以「溝通、分工、家內秩序」為主軸：看矛盾是否可解、誰需要被照顧、怎麼安排更順。",
-            "家人議題常見『好心變壓力』，卦象會提示界線與節奏。"
-          ];
-      }
-    }
-
-    function bodyUse(upperIdx, lowerIdx, moving){
-      // 梅花易數常用：動者為用，靜者為體；或以下卦為體、上卦為用（視流派/問法）
-      // 這裡採「下卦為體（內在/自身/根本），上卦為用（外在/環境/對方）」，
-      // 並補充「動爻所在的卦（上/下）」偏向哪一方在變動。
-      const movingSide = moving <= 3 ? "體（內在/自身）" : "用（外在/環境/對方）";
-      return {
-        body: trigram[lowerIdx],
-        use: trigram[upperIdx],
-        movingSide
-      };
-    }
-
-    function buildInterpretation(topic, upperIdx, lowerIdx, moving, mainHex, mutual, changedHex){
-      const tu = bodyUse(upperIdx, lowerIdx, moving);
-
-      // 動爻層級（初爻~上爻）語義：越下越「起心動念/基礎」，越上越「結果/外顯」
-      const levelHint = [
-        "初爻動：事情剛起念，先立規矩與底線。",
-        "二爻動：進入操作層，重『方法』與『配合』。",
-        "三爻動：臨界點，易卡關或急轉彎，宜先穩住節奏。",
-        "四爻動：外部推力變大，重『合作/制度/資源交換』。",
-        "五爻動：接近成果位，重『核心決策、名望與承擔』。",
-        "上爻動：收束/定局位，重『善後、止損或定型』。"
-      ][moving-1];
-
-      const topicFocus = topicFocusText(topic);
-
-      // 以象推斷：體卦、用卦、互卦、變卦
-      const tBody = `${tu.body.name}（${tu.body.nature}・${tu.body.element}）：${tu.body.key}`;
-      const tUse  = `${tu.use.name}（${tu.use.nature}・${tu.use.element}）：${tu.use.key}`;
-      const tMut  = `${trigram[mutual.upperIdx].name}上互 / ${trigram[mutual.lowerIdx].name}下互：中程脈絡與隱含變數`;
-      const tChg  = `${changedHex.name}：事情走向（變勢）`;
-
-      // 針對主題給「可執行」的建議句型
-      const action = (() => {
-        if(topic==="career"){
-          return [
-            "把決策拆成兩層：先守住現金流/資源盤，再談擴張。",
-            "若動在『用』：外部條件在變（客戶、制度、合作方），先談清楚規則再承諾。",
-            "若動在『體』：你方策略要先調整（流程、人力、定位），先修內功再求外援。"
-          ];
-        }
-        if(topic==="love"){
-          return [
-            "先確認互動模式：你要的是『同頻』還是『結果』？兩者問法不同。",
-            "若動在『用』：對方態度/外在因素在變，避免逼問式確認，用「觀察行為」取代「追問承諾」。",
-            "若動在『體』：你方界線與表達方式要調整，先把需求說清楚再談未來。"
-          ];
-        }
-        if(topic==="health"){
-          return [
-            "以『調回中線』為原則：作息、飲食、壓力三者先抓一個最可控的先改。",
-            "若動在『用』：環境/工作壓力影響較大，先降載（睡眠、休息、減少刺激）。",
-            "若動在『體』：身體本身在提醒，若已有不適，優先安排檢查與追蹤。"
-          ];
-        }
-        return [
-          "先把『分工』講清楚：誰決定、誰執行、誰支援，避免情緒代替制度。",
-          "若動在『用』：家外因素/外部人事在影響（親戚、金錢、工作），先處理外因再談家內感受。",
-          "若動在『體』：家內秩序要調整（溝通方式、界線、作息），先定規矩再談和好。"
-        ];
-      })();
-
-      return `
-        <div>
-          <span class="k">所問重點</span>${topicFocus[0]}<br/>
-          <span class="k">定問提醒</span>${topicFocus[1]}
-        </div>
-
-        <div class="sec">
-          <div><span class="k">本卦</span><b>${mainHex.name}</b>（${mainHex.kw || "取象判勢"}）</div>
-          <div style="margin-top:6px"><span class="k">體用</span>體：${tBody}<br/>用：${tUse}<br/>本次變動偏向：<b>${tu.movingSide}</b></div>
-          <div style="margin-top:6px"><span class="k">動爻</span>${levelHint}</div>
-        </div>
-
-        <div class="sec">
-          <div><span class="k">互卦</span>${tMut}</div>
-          <div style="margin-top:6px"><span class="k">變卦</span>${tChg}</div>
-          <div style="margin-top:6px">
-            <span class="k">判讀方式</span>
-            本卦看「當下主勢」，互卦看「中程脈絡/隱含因素」，變卦看「下一步走向」；
-            體用則分內外：體偏你方根本與可控項，用偏外在條件與對方/環境。
-          </div>
-        </div>
-
-        <div class="sec">
-          <div><span class="k">行動建議</span></div>
-          <ul style="margin:6px 0 0 18px; padding:0; line-height:1.7">
-            ${action.map(s => `<li>${s}</li>`).join("")}
-          </ul>
-        </div>
-      `;
+    function sourceLabel(v){
+      return v==="time" ? "時間" :
+             v==="plate" ? "車牌/號碼" :
+             v==="address" ? "門牌/座位" :
+             v==="page" ? "頁碼/編號" : "其他";
     }
 
     function setStatus(s){ $("status").textContent = s; }
@@ -770,28 +516,24 @@
         c.style.transform = "translateY(-30px) rotate(0deg) scale(.9)";
       });
       setStatus("選定所問後，點「開始卜卦」。");
+      $("details").classList.remove("show");
+      $("btnDetail").textContent = "展開詳解";
     }
 
-    function showResult(){
-      $("empty").style.display = "none";
-      $("result").style.display = "block";
-    }
-    function hideResult(){
-      $("result").style.display = "none";
-      $("empty").style.display = "block";
-    }
+    function showResult(){ $("empty").style.display="none"; $("result").style.display="block"; }
+    function hideResult(){ $("result").style.display="none"; $("empty").style.display="block"; }
 
     function randomInt(min, max){
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
+    function sleep(ms){ return new Promise(r=>setTimeout(r, ms)); }
+
     async function animateCast(){
-      // 搖龜殼
       $("shell").classList.add("shake");
       setStatus("龜殼搖卦中…（定心、定問）");
       await sleep(900);
 
-      // 銅錢掉落（分段）
       setStatus("古錢落盤…（取數）");
       const coins = ["coin1","coin2","coin3"];
       for(let i=0;i<coins.length;i++){
@@ -804,24 +546,325 @@
       await sleep(350);
       $("shell").classList.remove("shake");
       setStatus("卦已成，正在解卦…");
-      await sleep(220);
+      await sleep(240);
     }
 
-    function sleep(ms){ return new Promise(r=>setTimeout(r, ms)); }
-
-    function formatMeta(topic, A,B,C, upperIdx, lowerIdx, moving){
+    function formatMeta(res){
       const items = [
-        `所問：${topicLabel(topic)}`,
-        `取數：A=${A}，B=${B}，C=${C}`,
-        `上卦：${upperIdx}（${trigram[upperIdx].name}）`,
-        `下卦：${lowerIdx}（${trigram[lowerIdx].name}）`,
-        `動爻：第 ${moving} 爻`
+        `所問：${topicLabel(res.topic)}`,
+        `取數：A=${res.A}，B=${res.B}，C=${res.C}`,
+        `上卦：${res.upperIdx}（${trigram[res.upperIdx].name}）`,
+        `下卦：${res.lowerIdx}（${trigram[res.lowerIdx].name}）`,
+        `動爻：第 ${res.moving} 爻`
       ];
+
+      // ✅ 手動模式才顯示取數來源
+      if(res.mode==="manual"){
+        const st = res.sourceType ? sourceLabel(res.sourceType) : "未填";
+        const note = (res.sourceNote && res.sourceNote.trim()) ? res.sourceNote.trim() : "—";
+        items.push(`取數來源：${st}｜${note}`);
+      }
+
       $("rMeta").innerHTML = items.map(x=>`<span class="tag">${x}</span>`).join("");
+    }
+
+    // 五行生剋
+    const sheng = { "木":"火", "火":"土", "土":"金", "金":"水", "水":"木" };
+    const ke =    { "木":"土", "土":"水", "水":"火", "火":"金", "金":"木" };
+
+    function relation(a, b){
+      if(sheng[a]===b) return "生";
+      if(ke[a]===b) return "剋";
+      if(sheng[b]===a) return "被生";
+      if(ke[b]===a) return "被剋";
+      if(a===b) return "同氣";
+      return "無明顯生剋";
+    }
+
+    // 體用：下卦為體，上卦為用；動爻落哪一卦代表哪一方在變
+    function bodyUse(upperIdx, lowerIdx, moving){
+      const movingSide = moving <= 3 ? "體（內在/自身/根本）" : "用（外在/環境/對方）";
+      return { body: trigram[lowerIdx], use: trigram[upperIdx], movingSide };
+    }
+
+    function movingLevelHint(moving){
+      return [
+        "初爻動：起心動念、地基位。重『先立規矩』，不要急著定輸贏。",
+        "二爻動：方法與配合位。重『怎麼做』，先把流程/溝通跑順。",
+        "三爻動：臨界位。容易卡關或急轉彎，宜先穩住節奏再突破。",
+        "四爻動：外部推力位。合作、制度、資源交換開始起作用。",
+        "五爻動：核心決策位。接近成果與承擔，重『主位』與『名實相符』。",
+        "上爻動：收束定局位。重善後、止損、定型；別在最後一步失手。"
+      ][moving-1];
+    }
+
+    function timeRhythm(moving){
+      if(moving<=2) return "轉折偏『近期』先發生（先動基礎，再牽動外部）。";
+      if(moving<=4) return "轉折偏『中期』發生（卡點/外因介入後，局勢開始改寫）。";
+      return "轉折偏『後期』發生（接近定局才見分曉，宜耐心收尾）。";
+    }
+
+    function topicFocusText(topic){
+      switch(topic){
+        case "career":
+          return [
+            "事業：看進退、資源、制度、合作；重『策略與節奏』。",
+            "建議把問題收斂到一件事（這季/這案/這職位去留），卦意才不散。"
+          ];
+        case "love":
+          return [
+            "愛情：看互動模式、界線、承諾程度；重『同頻與行為』。",
+            "與其問『會不會在一起』，更有效的是問『我下一步怎麼做最順』。"
+          ];
+        case "health":
+          return [
+            "健康：看失衡點、壓力來源、需不需要檢查；重『調回中線』。",
+            "卦象只做趨勢提醒；有症狀請以醫療檢查為準。"
+          ];
+        case "family":
+          return [
+            "家人：看溝通、分工、家內秩序；重『界線與角色』。",
+            "同一件事若換問法（關心/抱怨/擔心），卦的落點會不同。"
+          ];
+      }
+    }
+
+    function actionByTopic(topic, movingSide){
+      if(topic==="career"){
+        return [
+          "先盤點『可控』：現金流、人力、流程、交付；再談擴張或轉型。",
+          `本次變動偏向：${movingSide}。若落『用』，先把合作規則與責任邊界談清楚；若落『體』，先修內部制度/定位再出手。`,
+          "把決策拆兩段：先止損或守住底盤，再談加碼；避免一次押滿。"
+        ];
+      }
+      if(topic==="love"){
+        return [
+          "用『行為』判讀，不用『口頭保證』判讀：看對方是否投入時間與安排。",
+          `本次變動偏向：${movingSide}。若落『用』，外在因素/對方狀態在變，先觀察與給空間；若落『體』，先調整你的界線與表達方式。`,
+          "先定關係節奏：先穩互動，再談名分；急推通常會反彈。"
+        ];
+      }
+      if(topic==="health"){
+        return [
+          "先抓一件最可控的：睡眠/飲食/運動/壓力，改一個就會帶動整體。",
+          `本次變動偏向：${movingSide}。若落『用』，環境壓力較大，先降載；若落『體』，身體訊號更明顯，優先檢查/追蹤。`,
+          "把『持續性』放第一：小步快跑勝過短期爆衝。"
+        ];
+      }
+      return [
+        "先定分工：誰決定、誰執行、誰支援；避免『好心變壓力』。",
+        `本次變動偏向：${movingSide}。若落『用』，家外因素在擾動，先處理外因；若落『體』，家內秩序要重整，先定規矩再談和好。`,
+        "溝通用『事實＋需求』，少用『評價＋情緒』，才談得下去。"
+      ];
+    }
+
+    // ✅ 三句訣（宜/忌/關鍵）生成：依體用生剋 + 動爻位 + 問題類型做落地化
+    function buildTriad(topic, tu, rel, moving){
+      const isBodyMove = moving <= 3;
+      const rhythm = timeRhythm(moving);
+
+      // base templates by relation
+      const relAdvice = (() => {
+        if(rel==="生") return {
+          key: "你方在推動局勢，但易耗力；要用「規則＋節奏」換成果。",
+          yi: "宜先定規則與優先順序，先小步驗證再加碼。",
+          ji: "忌用情緒硬扛、一次做滿，避免體力/資源透支。"
+        };
+        if(rel==="剋") return {
+          key: "你方有壓制外部的能力，但硬碰硬容易結怨；以制度取代衝突。",
+          yi: "宜把條款、流程、界線寫清楚，用制度落地。",
+          ji: "忌口舌爭勝、正面硬剛，避免把小事打成死局。"
+        };
+        if(rel==="被生") return {
+          key: "外部在拉抬你方，能否接住資源是關鍵；順勢而為即可。",
+          yi: "宜接受支援、整合資源，先把交付/承諾做好。",
+          ji: "忌自尊作祟或過度挑剔，錯失可用的人與機會。"
+        };
+        if(rel==="被剋") return {
+          key: "外部在壓你方，先守底線再求轉圜；以退為進。",
+          yi: "宜先止損與保留彈性，先把底盤穩住。",
+          ji: "忌逞強硬撐或強行推進，容易越推越卡。"
+        };
+        if(rel==="同氣") return {
+          key: "內外同調，推進較順；但也可能一起樂觀而忽略風險。",
+          yi: "宜趁順勢把關鍵里程碑做實，先固化成果。",
+          ji: "忌過度樂觀或鬆散管理，避免細節翻車。"
+        };
+        return {
+          key: "生剋不強，重點回到『動爻位』與『問事焦點』。",
+          yi: "宜聚焦一件事，分段推進，邊做邊看象。",
+          ji: "忌同時問太多或頻繁重卜，卦意容易散。"
+        };
+      })();
+
+      // topic flavor
+      const topicFlavor = (() => {
+        if(topic==="career") return {
+          yiPlus: "（把資源盤清、把交付說清）",
+          jiPlus: "（避免衝動承諾/盲目擴張）",
+          keyPlus: isBodyMove ? "（先修內部，再談外援）" : "（先看外部規則，再出手）"
+        };
+        if(topic==="love") return {
+          yiPlus: "（看行為不看口頭，慢慢校準節奏）",
+          jiPlus: "（避免逼問式確認或情緒勒索）",
+          keyPlus: isBodyMove ? "（先調整你的界線與表達）" : "（先觀察對方與外因變化）"
+        };
+        if(topic==="health") return {
+          yiPlus: "（先降載：睡眠/飲食/壓力抓一項先改）",
+          jiPlus: "（別短期爆衝或硬撐不休息）",
+          keyPlus: isBodyMove ? "（身體訊號先變，先做檢查/追蹤）" : "（環境壓力偏大，先處理外因）"
+        };
+        return {
+          yiPlus: "（先定分工與界線，說清楚誰做什麼）",
+          jiPlus: "（別把情緒當決策，別翻舊帳）",
+          keyPlus: isBodyMove ? "（家內秩序要先調整）" : "（家外因素要先處理）"
+        };
+      })();
+
+      return {
+        yi: `${relAdvice.yi} ${topicFlavor.yiPlus}`,
+        ji: `${relAdvice.ji} ${topicFlavor.jiPlus}`,
+        key: `${relAdvice.key} ${topicFlavor.keyPlus}；${rhythm}`
+      };
+    }
+
+    function buildMainExplain(res){
+      const tu = bodyUse(res.upperIdx, res.lowerIdx, res.moving);
+      const focus = topicFocusText(res.topic);
+
+      return `
+        <div>
+          <span class="k">所問重點</span>${focus[0]}<br/>
+          <span class="k">定問提醒</span>${focus[1]}
+        </div>
+
+        <div class="sec">
+          <div><span class="k">本卦</span><b>${res.mainHex.name}</b>（${res.mainHex.kw || "取象判勢"}）</div>
+          <div style="margin-top:6px">
+            <span class="k">體用</span>
+            體：${tu.body.name}（${tu.body.nature}・${tu.body.element}｜${tu.body.key}）<br/>
+            用：${tu.use.name}（${tu.use.nature}・${tu.use.element}｜${tu.use.key}）<br/>
+            本次變動偏向：<b>${tu.movingSide}</b>
+          </div>
+          <div style="margin-top:6px"><span class="k">動爻</span>${movingLevelHint(res.moving)}</div>
+        </div>
+
+        <div class="sec">
+          <div><span class="k">互卦</span>${trigram[res.mut.upperIdx].name}上互 / ${trigram[res.mut.lowerIdx].name}下互：中程脈絡與隱含變數</div>
+          <div style="margin-top:6px"><span class="k">變卦</span>${res.changedHex.name}：下一步走向（變勢）</div>
+        </div>
+      `;
+    }
+
+    function buildDetails(res){
+      const tu = bodyUse(res.upperIdx, res.lowerIdx, res.moving);
+      const rel = relation(tu.body.element, tu.use.element);
+
+      const relText = (() => {
+        if(rel==="生") return "體生用：你方在『付出/推動』，容易辛苦但能換來局面推進；要防過度消耗。";
+        if(rel==="剋") return "體剋用：你方能壓住外部條件，但易硬碰硬；宜以制度/條款代替情緒對撞。";
+        if(rel==="被生") return "體被用生：外部條件在『拉抬/供給』你方；關鍵在能不能接住資源、順勢而為。";
+        if(rel==="被剋") return "體被用剋：外部條件在壓你方（制度、他人、環境）；先守住底線再求轉圜。";
+        if(rel==="同氣") return "體用同氣：內外同調，推進順；但也可能『一起樂觀』而忽略風險，需留一手。";
+        return "體用生剋不明顯：重點回到卦象的『勢』與動爻的位置。";
+      })();
+
+      const mutualExplain = `
+        互卦下互取第2–4爻，上互取第3–5爻。它常像『事情跑到一半真正卡的點』：
+        下互偏內因（你方做法/基礎），上互偏外因（環境推力/他人反應）。
+      `;
+
+      const movingWhere = (res.moving<=3)
+        ? "動爻在下卦（體）內：多半是你方想法/策略/內部條件先變，外部才跟著變。"
+        : "動爻在上卦（用）內：多半是外部條件（對方/制度/時機）先變，你方需要應對調整。";
+
+      const action = actionByTopic(res.topic, tu.movingSide);
+
+      const showTrigram = (idx) => `${idx}｜${trigram[idx].name}（${trigram[idx].nature}・${trigram[idx].element}）`;
+
+      const chgLowerIdx = trigramIndexFromLines([res.changedLines[0],res.changedLines[1],res.changedLines[2]]);
+      const chgUpperIdx = trigramIndexFromLines([res.changedLines[3],res.changedLines[4],res.changedLines[5]]);
+
+      // ✅ 手動模式補上取數來源的紀錄區塊
+      const sourceBlock = (res.mode==="manual")
+        ? `
+          <div class="sec">
+            <h4>七、取數來源（取象紀錄）</h4>
+            <ul>
+              <li><b>來源類型</b>：${sourceLabel(res.sourceType || "")}</li>
+              <li><b>來源備註</b>：${(res.sourceNote && res.sourceNote.trim()) ? res.sourceNote.trim() : "—"}</li>
+            </ul>
+            <div style="color:#333; font-size:12.8px; line-height:1.75">
+              梅花易數重「象由何來」：同一組數字若來源不同，卦意落點也可能不同（例如時間數偏「時勢」，門牌偏「位勢」）。
+            </div>
+          </div>
+        `
+        : "";
+
+      return `
+        <div class="twoCol">
+          <div>
+            <h4>一、卦象拆解</h4>
+            <ul>
+              <li><b>本卦</b>：${res.mainHex.name}（主勢）</li>
+              <li><b>互卦</b>：${trigram[res.mut.upperIdx].name}/${trigram[res.mut.lowerIdx].name}（中程脈絡）</li>
+              <li><b>變卦</b>：${res.changedHex.name}（走向/結果）</li>
+            </ul>
+            <div style="color:#333; font-size:12.8px; line-height:1.75">${mutualExplain}</div>
+          </div>
+
+          <div>
+            <h4>二、體用與誰在變</h4>
+            <ul>
+              <li><b>體</b>（內在/你方）：${tu.body.name}｜${tu.body.element}｜${tu.body.key}</li>
+              <li><b>用</b>（外在/他方）：${tu.use.name}｜${tu.use.element}｜${tu.use.key}</li>
+              <li><b>動爻所在</b>：第 ${res.moving} 爻 → ${tu.movingSide}</li>
+            </ul>
+            <div style="color:#333; font-size:12.8px; line-height:1.75">${movingWhere}</div>
+          </div>
+        </div>
+
+        <div class="sec">
+          <h4>三、五行生剋（體 → 用）</h4>
+          <div style="color:#222; line-height:1.75">
+            體（${tu.body.element}）對用（${tu.use.element}）之關係：<b>${rel}</b>。<br/>
+            ${relText}
+          </div>
+        </div>
+
+        <div class="sec">
+          <h4>四、動爻層級與節奏</h4>
+          <ul>
+            <li><b>動爻含義</b>：${movingLevelHint(res.moving)}</li>
+            <li><b>時間節奏</b>：${timeRhythm(res.moving)}</li>
+          </ul>
+          <div style="color:#333; font-size:12.8px; line-height:1.75">
+            六爻自下而上是「起—承—轉—合—決—終」：初二重基礎，三四是轉折與博弈，五是主決策位，上是收束定型。
+          </div>
+        </div>
+
+        <div class="sec">
+          <h4>五、落地建議（依所問）</h4>
+          <ul>${action.map(s=>`<li>${s}</li>`).join("")}</ul>
+        </div>
+
+        <div class="sec">
+          <h4>六、計算資訊（便於核對）</h4>
+          <ul>
+            <li><b>本卦</b>：上卦 ${showTrigram(res.upperIdx)}；下卦 ${showTrigram(res.lowerIdx)}</li>
+            <li><b>互卦</b>：上互 ${showTrigram(res.mut.upperIdx)}；下互 ${showTrigram(res.mut.lowerIdx)}</li>
+            <li><b>變卦</b>：上卦 ${showTrigram(chgUpperIdx)}；下卦 ${showTrigram(chgLowerIdx)}</li>
+          </ul>
+        </div>
+
+        ${sourceBlock}
+      `;
     }
 
     function cast(topic, mode){
       let A,B,C;
+      let sourceType = null;
+      let sourceNote = null;
 
       if(mode==="manual"){
         A = parseInt($("nA").value, 10);
@@ -831,8 +874,9 @@
           alert("請在手動模式輸入三個整數（A、B、C）。");
           return null;
         }
+        sourceType = $("sourceType").value;
+        sourceNote = $("sourceNote").value || "";
       }else{
-        // 模擬「掉出古錢」取數：用較大的隨機範圍讓 mod 更像實務取象
         A = randomInt(1, 120);
         B = randomInt(1, 120);
         C = randomInt(1, 120);
@@ -852,13 +896,20 @@
 
       const mut = mutualHex(mainLines);
 
-      return {topic, mode, A,B,C, upperIdx, lowerIdx, moving, mainLines, mainHex, changedLines, changedHex, mut};
+      return {
+        topic, mode, A,B,C,
+        sourceType, sourceNote,
+        upperIdx, lowerIdx, moving,
+        mainLines, mainHex,
+        changedLines, changedHex,
+        mut
+      };
     }
 
     function render(res){
       showResult();
       $("rTitle").textContent = `卦成 · ${topicLabel(res.topic)}`;
-      formatMeta(res.topic, res.A,res.B,res.C, res.upperIdx, res.lowerIdx, res.moving);
+      formatMeta(res);
 
       $("mainName").textContent = res.mainHex.name + (res.mainHex.kw ? `｜${res.mainHex.kw}` : "");
       $("chgName").textContent  = res.changedHex.name + (res.changedHex.kw ? `｜${res.changedHex.kw}` : "");
@@ -866,19 +917,37 @@
       renderLines($("mainLines"), res.mainLines, res.moving);
       renderLines($("chgLines"), res.changedLines, null);
 
-      const explainHtml = buildInterpretation(
-        res.topic, res.upperIdx, res.lowerIdx, res.moving,
-        res.mainHex, res.mut, res.changedHex
-      );
-      $("explain").innerHTML = explainHtml;
+      // 主解讀
+      $("explain").innerHTML = buildMainExplain(res);
 
-      setStatus("已顯示卦象與解讀（本卦 / 互卦 / 變卦 / 體用）。");
+      // ✅ 三句訣
+      const tu = bodyUse(res.upperIdx, res.lowerIdx, res.moving);
+      const rel = relation(tu.body.element, tu.use.element);
+      const triad = buildTriad(res.topic, tu, rel, res.moving);
+      $("triadBody").innerHTML = `
+        <div><span class="pill">宜</span>${triad.yi}</div>
+        <div><span class="pill">忌</span>${triad.ji}</div>
+        <div><span class="pill">關鍵</span>${triad.key}</div>
+      `;
+
+      // 詳解
+      $("detailBody").innerHTML = buildDetails(res);
+
+      setStatus("已顯示卦象與解讀（含三句訣、可展開詳解）。");
+    }
+
+    // Copy helper
+    function stripHtml(html){
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html;
+      return tmp.innerText.replace(/\n{3,}/g, "\n\n").trim();
     }
 
     // UI events
     $("mode").addEventListener("change", (e)=>{
-      const v = e.target.value;
-      $("manualRow").style.display = (v==="manual") ? "flex" : "none";
+      const isManual = (e.target.value==="manual");
+      $("manualRow").style.display = isManual ? "flex" : "none";
+      $("sourceRow").style.display = isManual ? "flex" : "none";
     });
 
     $("btnReset").addEventListener("click", ()=>{
@@ -890,7 +959,6 @@
       const topic = $("topic").value;
       const mode  = $("mode").value;
 
-      // 先動畫再出結果（更像儀式感）
       resetScene();
       hideResult();
 
@@ -899,6 +967,30 @@
 
       await animateCast();
       render(res);
+    });
+
+    $("btnDetail").addEventListener("click", ()=>{
+      const box = $("details");
+      const open = box.classList.toggle("show");
+      $("btnDetail").textContent = open ? "收合詳解" : "展開詳解";
+    });
+
+    $("btnCopy").addEventListener("click", async ()=>{
+      const text =
+        `【${$("rTitle").textContent}】\n` +
+        stripHtml($("rMeta").innerHTML) + "\n\n" +
+        stripHtml($("explain").innerHTML) + "\n\n" +
+        "【三句訣（宜／忌／關鍵）】\n" +
+        stripHtml($("triadBody").innerHTML) + "\n\n" +
+        "——詳解——\n" +
+        stripHtml($("detailBody").innerHTML);
+
+      try{
+        await navigator.clipboard.writeText(text);
+        alert("已複製到剪貼簿。");
+      }catch(e){
+        alert("複製失敗（可能瀏覽器權限限制）。你可手動選取文字複製。");
+      }
     });
 
     // init
